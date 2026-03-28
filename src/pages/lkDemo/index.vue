@@ -23,9 +23,9 @@
       <!-- 视频播放 -->
       <lk-part02 ref="part02" />
       <!-- 智慧力劲 -->
-      <lk-part03 />
+      <lk-part03 ref="part03" />
       <!-- 案例展示 -->
-      <lk-part04 />
+      <lk-part04 ref="part04" />
     </main>
 
     <lk-footer />
@@ -113,11 +113,25 @@ beforeDestroy() {
 /* vw-rem 响应体系：1rem = 100px @ 1920px宽 */
 html.lk-active {
   font-size: 5.208333vw;
-  overflow-x: auto;
+  /* 宽屏无横向溢出时不要 auto，否则易与隐藏滚动条叠加出右侧空白条 */
+  overflow-x: hidden;
+  scrollbar-gutter: auto;
+}
+/* 窗口小于 min 内容宽时需要横向滚动 */
+@media only screen and (max-width: 1240px) {
+  html.lk-active {
+    overflow-x: auto;
+  }
 }
 html.lk-active,
 html.lk-active body {
   min-width: 1240px;
+}
+/* 大屏：100vw 与 body 的 100% 因滚动条槽位不一致时，抵消右侧留白（常见「隐藏滚动条后一道缝」） */
+@media only screen and (min-width: 1241px) {
+  html.lk-active body {
+    margin-right: calc(-1 * (100vw - 100%));
+  }
 }
 @media only screen and (max-width: 1240px) {
   html.lk-active { font-size: 64.58px; }
@@ -157,8 +171,20 @@ html.lk-active .wrap {
   }
 }
 
-html.lk-active *::-webkit-scrollbar { display: none; }
-html.lk-active * { scrollbar-width: none; }
+/* 隐藏滚动条（仍可滚动）：视口条在 html/body 上，* 选不中根元素 */
+html.lk-active::-webkit-scrollbar,
+html.lk-active body::-webkit-scrollbar,
+html.lk-active *::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+html.lk-active,
+html.lk-active body,
+html.lk-active * {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
 </style>
 
 <style scoped>
@@ -174,10 +200,9 @@ html.lk-active * { scrollbar-width: none; }
    只有 ipart02（无背景色）会让视频透出 */
 .lk-video-box {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
+  width: auto;
+  height: auto;
   z-index: -1;
   pointer-events: none;
 }

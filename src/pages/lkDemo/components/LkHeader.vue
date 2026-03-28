@@ -74,18 +74,25 @@ export default {
   align-items: center;
 }
 .h-logo {
+  display: flex;
+  align-items: center;
   height: 0.44rem;
   padding: 0.17rem 0 .18rem;
-  
+  box-sizing: content-box;
 }
 .h-logo a {
   display: flex;
   align-items: center;
+  /* 父级有明确高度后，子项 img 的 height:100% 才能生效 */
+  height: 0.44rem;
+  min-height: 0;
 }
 .h-logo img {
   height: 100%;
-  max-width: none;
+  width: auto;
+  max-height: 100%;
   vertical-align: top;
+  object-fit: contain;
 }
 .h-logo span {
   display: inline-block;
@@ -243,6 +250,9 @@ export default {
   .h-logo {
     height: 36px;
     padding: 10px 0;
+  }
+  .h-logo a {
+    height: 36px;
   }
   .h-login img,
   .h-search img {
