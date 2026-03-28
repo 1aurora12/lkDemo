@@ -1,0 +1,24 @@
+@font-face {
+  font-family: 'jrico';
+  src: url('/lk/fonts/iconfont.eot');
+  src: url('/lk/fonts/iconfont.eot?#iefix') format('embedded-opentype'),
+       url('/lk/fonts/iconfont.woff') format('woff'),
+       url('/lk/fonts/iconfont.ttf') format('truetype'),
+       url('/lk/fonts/iconfont.svg#iconfont') format('svg');
+}
+
+@font-face {
+  font-family: 'he';
+  src: url('/lk/fonts/FZZZHUNHJW--GB1-0.woff2') format('woff2'),
+       url('/lk/fonts/FZZZHUNHJW--GB1-0.woff') format('woff'),
+       url('/lk/fonts/FZZZHUNHJW--GB1-0.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'he-t';
+  src: url('/lk/fonts/FZZXHJW--GB1-0.woff2') format('woff2'),
+       url('/lk/fonts/FZZXHJW--GB1-0.woff') format('woff'),
+       url('/lk/fonts/FZZXHJW--GB1-0.ttf') format('truetype');
+  font-display: swap;
+}
